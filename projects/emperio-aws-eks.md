@@ -1,72 +1,101 @@
 # Emperio Autos — AWS EKS Infrastructure Project
 
-## Project Overview
+## 1. Project Overview
 
-Emperio Autos is a collaborative cloud infrastructure project focused on deploying and managing containerized applications on Amazon Web Services (AWS) using Infrastructure as Code and CI/CD automation.
+Emperio Autos is a collaborative cloud infrastructure project focused on deploying and managing containerized applications on Amazon Web Services (AWS).
 
-The project demonstrates how cloud infrastructure can be provisioned, automated, and secured using modern DevOps tools.
+The project combines Infrastructure as Code (IaC), Kubernetes orchestration, and CI/CD automation to demonstrate modern cloud and DevOps practices.
 
-## Project Objectives
+## 2. Project Objectives
 
 - Provision AWS infrastructure using Terraform.
-- Deploy and manage a Kubernetes environment using Amazon EKS.
-- Configure public and private networking across multiple Availability Zones.
-- Automate infrastructure workflows with GitHub Actions.
-- Apply cloud security practices, including IAM roles and OIDC authentication.
+- Deploy a Kubernetes environment using Amazon EKS.
+- Configure secure networking across multiple Availability Zones.
+- Automate infrastructure workflows using GitHub Actions.
+- Apply cloud security practices through IAM and OIDC authentication.
 
-## Architecture
+## 3. Cloud Architecture
 
-The infrastructure was designed in AWS's us-west-1 region and included:
+The infrastructure was deployed in the AWS us-west-1 region.
 
-- A Virtual Private Cloud (VPC).
-- Two public and two private subnets across two Availability Zones.
-- Amazon EKS for Kubernetes orchestration.
-- Worker nodes deployed in private subnets.
-- NAT Gateway for outbound connectivity.
-- Amazon EFS for persistent shared storage.
-- Amazon EBS storage classes.
-- IAM roles and security groups.
+### Architecture Diagram
 
-## Tools and Technologies
+```mermaid
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+    B --> C[GitHub Actions]
+    C -->|OIDC Authentication| D[AWS IAM Role]
+    D --> E[Terraform]
+    E --> F[AWS Infrastructure]
+
+    F --> G[VPC]
+    G --> H[Public Subnets]
+    G --> I[Private Subnets]
+
+    H --> J[NAT Gateway]
+    J --> I
+
+    I --> K[Amazon EKS Worker Nodes]
+    K --> L[Containerized Applications]
+
+    K --> M[Amazon EFS]
+    K --> N[Amazon EBS]
+
+    E --> O[Amazon S3 Terraform State]
+```
+
+### Infrastructure Components
+
+- **VPC:** Provides an isolated network environment.
+- **Public and Private Subnets:** Two of each across two Availability Zones.
+- **Amazon EKS:** Managed Kubernetes service for container orchestration.
+- **Worker Nodes:** Deployed in private subnets.
+- **NAT Gateway:** Enables outbound connectivity from private subnets.
+- **Amazon EFS:** Provides shared persistent file storage.
+- **Amazon EBS:** Provides block storage through Kubernetes storage classes.
+- **IAM:** Manages permissions and access to AWS resources.
+- **Amazon S3:** Stores Terraform state.
+
+## 4. Tools and Technologies
 
 - Amazon Web Services (AWS)
 - Amazon EKS
 - Terraform
 - GitHub Actions
 - Kubernetes
+- Docker
 - Amazon EFS
 - Amazon EBS
 - IAM
-- Docker
 
-## Automation and Security
+## 5. Automation and Security
 
 GitHub Actions was used to automate infrastructure workflows.
 
-OpenID Connect (OIDC) was configured to allow GitHub Actions to authenticate with AWS using short-lived credentials rather than storing long-lived AWS access keys in GitHub secrets.
+OIDC authentication allowed GitHub Actions to authenticate with AWS through an IAM role using short-lived credentials instead of relying on long-lived AWS access keys.
 
 Terraform state was stored in a pre-created Amazon S3 bucket.
 
-## Key Learning Outcomes
+## 6. Key Learning Outcomes
 
 Through this collaborative project, I gained practical exposure to:
 
-- AWS networking and infrastructure design.
+- AWS networking and infrastructure architecture.
 - Kubernetes and Amazon EKS.
-- Infrastructure as Code with Terraform.
+- Infrastructure as Code using Terraform.
 - CI/CD automation using GitHub Actions.
-- Cloud identity and access management.
-- Persistent storage in Kubernetes environments.
-- Cloud infrastructure security considerations.
+- Identity and Access Management.
+- Persistent storage in Kubernetes.
+- Cloud infrastructure security.
 
-## My Contribution
+## 7. My Contribution
 
-This was a collaborative project. My individual responsibilities and contributions will be documented here accurately.
+This was a collaborative project. My individual responsibilities and contributions will be documented accurately.
 
-## Project Evidence
+## 8. Project Evidence
 
-Architecture diagrams, deployment screenshots, and relevant implementation evidence will be added here.
+Architecture diagrams, implementation screenshots, and relevant deployment evidence will be added here.
 
-## Conclusion
+## 9. Conclusion
 
-The project provided practical experience with cloud infrastructure automation, container orchestration, and security practices used in modern cloud and DevOps environments.
+The project provided practical exposure to cloud infrastructure automation, container orchestration, and security practices used in modern cloud and DevOps environments.
