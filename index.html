@@ -4,20 +4,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Oluwanifemi Faith Ayenuro, Cybersecurity student and aspiring Cloud and DevOps professional.">
-  <title>Oluwanifemi Faith Ayenuro | Portfolio</title>
+
+  <meta name="description" content="Portfolio of Oluwanifemi Faith Ayenuro, Cybersecurity student, Cloud and DevOps enthusiast.">
+
+  <title>Oluwanifemi Faith Ayenuro | Cloud & DevOps Portfolio</title>
 
   <style>
     :root {
       --bg: #080f1e;
       --surface: #101b30;
+      --surface2: #14233c;
       --text: #f4f7ff;
       --muted: #a8b4c9;
-      --accent: #65a7ff;
-      --border: #263650;
+      --accent: #69aaff;
+      --border: #293b58;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
     html { scroll-behavior: smooth; }
 
@@ -28,7 +35,10 @@
       line-height: 1.7;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
     .container {
       width: min(1080px, 90%);
@@ -38,86 +48,106 @@
     header {
       position: sticky;
       top: 0;
-      background: rgba(8, 15, 30, .95);
+      z-index: 100;
+      background: rgba(8, 15, 30, .96);
       border-bottom: 1px solid var(--border);
-      z-index: 10;
     }
 
     nav {
-      min-height: 72px;
+      min-height: 75px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 20px;
     }
 
-    .logo { font-size: 20px; font-weight: bold; }
+    .logo {
+      font-size: 21px;
+      font-weight: bold;
+    }
+
     .logo span, .accent { color: var(--accent); }
 
     .nav-links {
       display: flex;
-      gap: 22px;
       flex-wrap: wrap;
+      gap: 22px;
       font-size: 14px;
       color: var(--muted);
     }
 
     .nav-links a:hover { color: var(--accent); }
 
-    .hero { padding: 110px 0 90px; }
+    .hero {
+      padding: 115px 0 100px;
+    }
 
-    .tag {
+    .eyebrow {
       color: var(--accent);
-      font-size: 13px;
-      letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: clamp(38px, 7vw, 65px);
+      font-size: clamp(40px, 7vw, 68px);
       line-height: 1.12;
-      max-width: 800px;
-      margin-bottom: 22px;
+      max-width: 850px;
+      margin-bottom: 25px;
     }
 
-    .hero p {
+    .hero-role {
+      font-size: 19px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero-description {
       color: var(--muted);
-      max-width: 650px;
-      font-size: 17px;
+      max-width: 680px;
+      font-size: 16px;
       margin-bottom: 30px;
     }
 
     .button {
       display: inline-block;
-      background: var(--accent);
-      color: #07101f;
       padding: 12px 22px;
       border-radius: 7px;
+      background: var(--accent);
+      color: #07101f;
       font-weight: bold;
       margin: 5px 8px 5px 0;
     }
 
-    .button.secondary {
+    .button.outline {
       background: transparent;
-      border: 1px solid var(--accent);
       color: var(--accent);
+      border: 1px solid var(--accent);
     }
 
     section { padding: 75px 0; }
 
     .section-title {
-      font-size: 30px;
+      font-size: 31px;
       margin-bottom: 12px;
     }
 
     .section-intro {
       color: var(--muted);
+      max-width: 720px;
       margin-bottom: 30px;
-      max-width: 700px;
     }
 
-    .card-grid {
+    .about-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      color: var(--muted);
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
@@ -126,13 +156,20 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 25px;
+      border-radius: 12px;
     }
 
     .card h3 { margin-bottom: 12px; }
 
-    .card p, .muted { color: var(--muted); }
+    .card p { color: var(--muted); }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--accent);
+      font-weight: bold;
+    }
 
     .skills {
       display: flex;
@@ -141,40 +178,59 @@
     }
 
     .skill {
-      padding: 9px 15px;
-      border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 7px;
+      border: 1px solid var(--border);
       color: #dce8ff;
+      border-radius: 7px;
+      padding: 9px 15px;
       font-size: 14px;
     }
 
-    .project-link {
-      display: inline-block;
-      color: var(--accent);
-      margin-top: 18px;
-      font-weight: bold;
+    .certificate-image {
+      display: block;
+      width: 100%;
+      max-width: 650px;
+      height: auto;
+      margin: 25px auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
     }
 
-    .contact-card {
+    .certificate-card {
+      max-width: 760px;
+    }
+
+    .status {
+      color: #8fc2ff;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .contact-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 30px;
+      padding: 32px;
       border-radius: 12px;
     }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 25px 0;
-      color: var(--muted);
       text-align: center;
-      font-size: 14px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    @media (max-width: 650px) {
-      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
-      .nav-links { gap: 12px; }
-      .hero { padding: 75px 0; }
+    @media(max-width: 650px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 0;
+      }
+
+      .nav-links { gap: 13px; }
+
+      .hero { padding: 80px 0; }
     }
   </style>
 </head>
@@ -183,11 +239,13 @@
 
 <header>
   <nav class="container">
-    <a class="logo" href="#home">Oluwanifemi<span>.</span></a>
+    <a href="#home" class="logo">Oluwanifemi<span>.</span></a>
+
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </div>
@@ -195,40 +253,70 @@
 </header>
 
 <main>
+
+  <!-- HERO -->
   <section class="hero container" id="home">
-    <div class="tag">Welcome to my portfolio</div>
-    <h1>Hi, I'm <span class="accent">Oluwanifemi Faith Ayenuro.</span></h1>
-    <p>
+    <p class="eyebrow">Cybersecurity · Cloud · DevOps</p>
+
+    <h1>
+      Hi, I'm <span class="accent">Oluwanifemi Faith Ayenuro.</span>
+    </h1>
+
+    <p class="hero-role">
       Cybersecurity Student | Aspiring Cloud & DevOps Professional |
       Cloud Security Enthusiast
     </p>
-    <p>
-      I am passionate about cloud technologies, infrastructure automation,
-      cybersecurity and building secure, reliable digital solutions.
-      I enjoy learning through hands-on projects and continuous development.
+
+    <p class="hero-description">
+      I am passionate about cloud technologies, infrastructure automation
+      and building secure digital environments. I enjoy learning through
+      hands-on projects, collaboration and continuous professional development.
     </p>
-    <a class="button" href="#projects">Explore My Projects</a>
-    <a class="button secondary" href="#contact">Get In Touch</a>
+
+    <a href="#projects" class="button">Explore My Work</a>
+    <a href="#contact" class="button outline">Connect With Me</a>
   </section>
 
+
+  <!-- ABOUT -->
   <section id="about">
     <div class="container">
       <h2 class="section-title">About Me</h2>
-      <p class="section-intro">
+
+      <div class="about-box">
         I am a Cybersecurity undergraduate at Lead City University with
-        an interest in cloud computing, DevOps practices and cloud security.
-        I am developing practical skills through training, collaborative
-        projects and hands-on experimentation.
-        My goal is to contribute to technology teams while growing into
-        a skilled cloud and DevOps professional.
-      </p>
+        a growing interest in cloud computing, DevOps and cloud security.
+
+        <br><br>
+
+        My learning journey has exposed me to AWS, infrastructure as code,
+        containerisation, CI/CD automation, cloud networking and identity
+        and access management.
+
+        <br><br>
+
+        I enjoy solving technical problems, exploring new technologies
+        and developing practical skills that can contribute to secure
+        and reliable technology environments.
+
+        <br><br>
+
+        I am actively seeking opportunities to learn, collaborate and
+        grow through internships and practical industry experience.
+      </div>
     </div>
   </section>
 
+
+  <!-- SKILLS -->
   <section id="skills">
     <div class="container">
-      <h2 class="section-title">Skills & Technologies</h2>
-      <p class="section-intro">Technologies and areas I have been exploring.</p>
+      <h2 class="section-title">Technical Skills</h2>
+
+      <p class="section-intro">
+        Technologies and technical areas I have explored through training,
+        learning and practical projects.
+      </p>
 
       <div class="skills">
         <span class="skill">Amazon Web Services (AWS)</span>
@@ -240,118 +328,180 @@
         <span class="skill">GitHub Actions</span>
         <span class="skill">Linux</span>
         <span class="skill">IAM</span>
-        <span class="skill">Networking</span>
-        <span class="skill">Cloud Security</span>
+        <span class="skill">Cloud Networking</span>
         <span class="skill">CI/CD</span>
+        <span class="skill">Cloud Security</span>
+        <span class="skill">Helm</span>
+        <span class="skill">Prometheus</span>
+        <span class="skill">Datadog</span>
       </div>
     </div>
   </section>
 
+
+  <!-- PROJECTS -->
   <section id="projects">
     <div class="container">
-      <h2 class="section-title">Featured Projects</h2>
+      <h2 class="section-title">Projects</h2>
+
       <p class="section-intro">
-        A selection of collaborative and practical cloud projects.
+        Selected collaborative and practical projects from my cloud
+        and DevOps learning journey.
       </p>
 
-      <div class="card-grid">
+      <div class="grid">
+
         <article class="card">
           <h3>Emperio Autos — AWS EKS</h3>
+
           <p>
             A collaborative cloud infrastructure project involving
             Amazon EKS, Terraform, GitHub Actions, AWS networking,
             IAM and persistent storage.
           </p>
-          <a class="project-link"
-             href="projects/emperio-aws-eks.md"
-             target="_blank">View Project Documentation →</a>
-        </article>
 
-        <article class="card">
-          <h3>AWS Website Hosting</h3>
-          <p>
-            A practical website hosting project exploring AWS
-            networking, EC2, security groups, DNS configuration
-            and Nginx.
-          </p>
-          <a class="project-link"
-             href="https://faithdevops.site"
+          <a class="card-link"
+             href="https://github.com/Oluwanifemi-code/oluwanifemi-code.github.io/blob/main/projects/emperio-aws-eks.md"
              target="_blank" rel="noopener noreferrer">
-             View Website →
+            View Project Documentation →
           </a>
         </article>
 
         <article class="card">
-          <h3>Portfolio Website</h3>
+          <h3>AWS Infrastructure & Website Hosting</h3>
+
           <p>
-            This personal portfolio, built with HTML and CSS
-            and published using GitHub Pages.
+            A practical AWS project exploring VPC configuration,
+            subnets, internet gateways, route tables, security groups,
+            EC2, S3, DNS and Nginx website hosting.
           </p>
-          <a class="project-link"
+
+          <p class="status">Completed project · Infrastructure decommissioned</p>
+
+          <span class="card-link">Project experience</span>
+        </article>
+
+        <article class="card">
+          <h3>Personal Portfolio Website</h3>
+
+          <p>
+            A personal portfolio developed using HTML and CSS and
+            published through GitHub Pages.
+          </p>
+
+          <a class="card-link"
              href="https://github.com/Oluwanifemi-code/oluwanifemi-code.github.io"
              target="_blank" rel="noopener noreferrer">
-             View Source Code →
+            View Source Code →
           </a>
         </article>
+
       </div>
     </div>
   </section>
 
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+
+      <p class="section-intro">
+        Professional learning and certification achievements.
+      </p>
+
+      <div class="card certificate-card">
+        <p class="status">COMPLETED · 12 DECEMBER 2026</p>
+
+        <h3>DevOps & Cloud Security Certification</h3>
+
+        <p>
+          <strong>Digital Witch Support Community</strong>
+        </p>
+
+        <p>
+          Completed training covering cloud security, CI/CD pipelines,
+          Infrastructure as Code, containerisation, Kubernetes,
+          observability and DevOps automation.
+
+          The programme included exposure to AWS, Terraform, Docker,
+          Helm, GitHub Actions, Datadog and Prometheus, alongside
+          an internship component involving deployment of the
+          Digital Witch Mini-Market application on Kubernetes.
+        </p>
+
+        <img
+          src="assets/certificates/digital-witch-devops-cloud-security.png"
+          alt="Digital Witch DevOps and Cloud Security Certificate"
+          class="certificate-image"
+        >
+
+        <a
+          class="button"
+          href="assets/certificates/digital-witch-devops-cloud-security.png"
+          target="_blank"
+          rel="noopener noreferrer">
+          View Certificate
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EDUCATION -->
   <section id="education">
     <div class="container">
-      <h2 class="section-title">Education & Development</h2>
+      <h2 class="section-title">Education</h2>
 
-      <div class="card-grid">
-        <article class="card">
-          <h3>Lead City University</h3>
-          <p>Undergraduate Studies — Cybersecurity</p>
-          <p class="muted">Expected graduation: 2028</p>
-        </article>
+      <div class="card">
+        <h3>Lead City University</h3>
 
-        <article class="card">
-          <h3>Professional Development</h3>
-          <p>
-            Cloud computing, cloud security and DevOps learning,
-            including collaborative training and practical projects.
-          </p>
-        </article>
+        <p>Bachelor's Degree — Cybersecurity</p>
 
-        <article class="card">
-          <h3>Certifications</h3>
-          <p>
-            Certification details and verification links will be
-            added here.
-          </p>
-        </article>
+        <p class="muted">Expected Graduation: 2028</p>
       </div>
     </div>
   </section>
 
+
+  <!-- CONTACT -->
   <section id="contact">
     <div class="container">
       <h2 class="section-title">Let's Connect</h2>
-      <div class="contact-card">
+
+      <div class="contact-box">
         <p class="section-intro">
           I am open to internship opportunities, collaborations
           and professional connections in cloud computing,
           DevOps and cybersecurity.
+
+          Feel free to connect with me.
         </p>
 
-        <a class="button"
-           href="https://www.linkedin.com/in/oluwanifemi-ayenuro-4bb1ba415/"
-           target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a
+          class="button"
+          href="https://www.linkedin.com/in/oluwanifemi-ayenuro-4bb1ba415/"
+          target="_blank"
+          rel="noopener noreferrer">
+          LinkedIn
+        </a>
 
-        <a class="button secondary"
-           href="https://github.com/Oluwanifemi-code"
-           target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a
+          class="button outline"
+          href="https://github.com/Oluwanifemi-code"
+          target="_blank"
+          rel="noopener noreferrer">
+          GitHub
+        </a>
       </div>
     </div>
   </section>
+
 </main>
 
 <footer>
   <div class="container">
-    © 2026 Oluwanifemi Faith Ayenuro. All rights reserved.
+    © 2026 Oluwanifemi Faith Ayenuro. Built with HTML and CSS.
   </div>
 </footer>
 
